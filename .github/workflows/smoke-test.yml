@@ -1,0 +1,39 @@
+name: Smoke Test
+
+on:
+  workflow_dispatch:
+  pull_request_target:
+    branches:
+      - "**"
+
+permissions: {}
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-24.04
+    environment: ci
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
+          ref: ${{ github.event.pull_request && format('refs/pull/{0}/merge', github.event.pull_request.number) || '' }}
+      - name: "Secrets"
+        shell: bash
+        run: |
+          echo "COMPANIES_HOUSE_REST_API_KEY=${{ secrets.COMPANIES_HOUSE_REST_API_KEY }}" >> ./frc-codex-server.secrets
+          echo "COMPANIES_HOUSE_STREAM_API_KEY=${{ secrets.COMPANIES_HOUSE_STREAM_API_KEY }}" >> ./frc-codex-server.secrets
+      - name: "Compose"
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          ./dev/env-setup.sh
+      - name: "Smoke Test"
+        shell: bash
+        run: ./dev/smoke-test.sh
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: docker-logs
+          if-no-files-found: error
+          path: ./dev/logs
