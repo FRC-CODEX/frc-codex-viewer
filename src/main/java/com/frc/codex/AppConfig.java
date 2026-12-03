@@ -10,6 +10,7 @@ public class AppConfig {
 
     @Bean
     public RestTemplate restTemplate() {
+        // trigger workflows test
         return new RestTemplate();
     }
 
