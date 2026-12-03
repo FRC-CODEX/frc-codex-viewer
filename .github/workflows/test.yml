@@ -2,7 +2,7 @@ name: Test
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  pull_request:
     branches:
       - "**"
 
@@ -11,13 +11,10 @@ permissions: {}
 jobs:
   test:
     runs-on: ubuntu-24.04
-    environment: ci
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
       - uses: actions/setup-python@v7.1.0
         with:
           cache: 'pip'
@@ -31,25 +28,6 @@ jobs:
       - name: Test with tox
         shell: bash
         run: tox
-      - name: "Secrets"
-        shell: bash
-        run: |
-          echo "COMPANIES_HOUSE_REST_API_KEY=${{ secrets.COMPANIES_HOUSE_REST_API_KEY }}" >> ./frc-codex-server.secrets
-          echo "COMPANIES_HOUSE_STREAM_API_KEY=${{ secrets.COMPANIES_HOUSE_STREAM_API_KEY }}" >> ./frc-codex-server.secrets
-      - name: "Compose"
-        timeout-minutes: 5
-        shell: bash
-        run: |
-          ./dev/env-setup.sh
-      - name: "Smoke Test"
-        shell: bash
-        run: ./dev/smoke-test.sh
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: docker-logs
-          if-no-files-found: error
-          path: ./dev/logs
 
   playwright:
     runs-on: ubuntu-24.04
@@ -57,8 +35,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
       - uses: actions/setup-python@v7.1.0
         with:
           cache: 'pip'
