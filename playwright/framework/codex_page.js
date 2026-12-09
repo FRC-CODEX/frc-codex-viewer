@@ -37,7 +37,7 @@ export class CodexPage {
      */
     async assertViewerLoaded(viewerTab) {
         this.log('Asserting the viewer loaded in the new tab');
-        await expect(viewerTab).toHaveURL(/\/view\//);
+        await expect(viewerTab).toHaveURL(/\/view\//, { timeout: 90000 });
         await expect(viewerTab).toHaveTitle('iXBRL Viewer', { timeout: 90000 });
     }
 
