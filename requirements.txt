@@ -1,5 +1,5 @@
-arelle-release==2.47.6
-boto3==1.44.13
-filelock==4.3.2
+arelle-release==2.48.1
+boto3==1.44.19
+filelock==4.3.3
 ixbrl-viewer==1.5.11
 requests==2.34.2
