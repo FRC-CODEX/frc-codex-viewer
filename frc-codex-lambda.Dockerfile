@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/python:3.15.2026.12.09.13
+FROM public.ecr.aws/lambda/python:3.15.2026.12.16.14
 
 RUN mkdir /tmp/_HTTP_CACHE && chown nobody:nobody /tmp/_HTTP_CACHE
 COPY --chown=nobody _HTTP_CACHE /tmp/_HTTP_CACHE
