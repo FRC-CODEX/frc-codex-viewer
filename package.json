@@ -6,7 +6,7 @@
     "ixbrl-viewer": "^1.5.11"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "i18next-parser": "^9.4.0"
   },
   "scripts": {
