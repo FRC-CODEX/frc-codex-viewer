@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/python:3.15.2026.12.16.14
+FROM public.ecr.aws/lambda/python:3.15.2026.12.18.06
 
 # Copy requirements.txt
 COPY requirements-support.txt ${LAMBDA_TASK_ROOT}
